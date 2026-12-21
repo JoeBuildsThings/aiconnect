@@ -40,6 +40,17 @@ questions="$(for n in $(seq 1 200); do
 done)"
 wp post create --post_type=page --post_status=publish --post_title='Class questions' \
   --post_content="$questions<!-- wp:paragraph --><p>Can I get a refund? Cancel up to 48 hours before a class for a full refund.</p><!-- /wp:paragraph -->"
+# The same page in Chinese and in Arabic, whose question before the answer ends with a mark of their script.
+questions_zh="$(for n in $(seq 1 500); do
+  printf '<!-- wp:paragraph --><p>第%d个问题：每节课早上九点开始，中午十二点结束。</p><!-- /wp:paragraph -->' "$n"
+done)"
+wp post create --post_type=page --post_status=publish --post_title='课程问题' \
+  --post_content="$questions_zh<!-- wp:paragraph --><p>可以退款吗？课程开始前四十八小时取消，可全额退款。</p><!-- /wp:paragraph -->"
+questions_ar="$(for n in $(seq 1 200); do
+  printf '<!-- wp:paragraph --><p>السؤال %d: تبدأ كل حصة في التاسعة وتنتهي ظهرا.</p><!-- /wp:paragraph -->' "$n"
+done)"
+wp post create --post_type=page --post_status=publish --post_title='أسئلة الحصص' \
+  --post_content="$questions_ar<!-- wp:paragraph --><p>هل يمكنني استرداد المبلغ؟ يمكنك الإلغاء قبل الحصة بثمان وأربعين ساعة لاسترداد كامل المبلغ.</p><!-- /wp:paragraph -->"
 wp post create --post_type=page --post_status=publish --post_name=ask --post_title='Ask the club' \
   --post_content='[aiconnect_chat variant="inline" heading="Ask the club"]'
 wp post create --post_type=page --post_status=publish --post_name=ask-block --post_title='Ask with the block' \

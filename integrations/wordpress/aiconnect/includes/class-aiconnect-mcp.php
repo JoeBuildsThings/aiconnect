@@ -33,6 +33,9 @@ final class AIConnect_Mcp {
 	// How far before a word the passage looks for the start of its sentence, and how far around it the passage
 	// counts the other words of the query.
 	const PASSAGE_LEAD = 200;
+	// The end of a sentence: ., !, ? or the Arabic ؟ and a space, or Chinese and Japanese 。, ！ or ？, which take no
+	// space after them.
+	const SENTENCE_END = '/[.!?\x{061F}]\s|[\x{3002}\x{FF01}\x{FF1F}]\s*/u';
 	// The start of a block element's tag or of a line break, which separates words once markup is stripped. A
 	// space goes before it and wp_strip_all_tags() removes the tag whole, a quoted `>` in its attributes included.
 	const BLOCK_TAGS = '/<(?=\/?(?:address|article|aside|blockquote|br|caption|dd|details|div|dl|dt|figcaption|figure|footer|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|summary|table|tbody|td|tfoot|th|thead|tr|ul)\b)/i';
@@ -434,12 +437,13 @@ final class AIConnect_Mcp {
 		}
 		$lead   = max( 0, $best - self::PASSAGE_LEAD );
 		$before = mb_substr( $content, $lead, $best - $lead );
-		$ends   = preg_match_all( '/[.!?]\s/u', $before, $found, PREG_OFFSET_CAPTURE );
+		$ends   = preg_match_all( self::SENTENCE_END, $before, $found, PREG_OFFSET_CAPTURE );
 		if ( ! $ends ) {
 			return $lead;
 		}
+		// The offset of a match counts bytes, and the passage starts after the match, its spaces included.
 		$last = end( $found[0] );
-		return $lead + mb_strlen( substr( $before, 0, $last[1] ) ) + 2;
+		return $lead + mb_strlen( substr( $before, 0, $last[1] + strlen( $last[0] ) ) );
 	}
 
 	/**

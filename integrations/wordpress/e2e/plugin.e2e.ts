@@ -295,3 +295,19 @@ test('a search finds the pages with some of its words, and a long page\'s passag
   expect(toolText(none)).toBe('No post or page matches "croissant lamination". Try other words.');
   await client.close();
 });
+
+// Chinese ends a sentence with 。, ！ or ？ and no space after it, and Arabic asks with ؟, so a passage that looked only
+// for ., ! or ? and a space started in the middle of a sentence of the page, or at the question before the answer.
+test('a long page\'s passage starts at its sentence in Chinese and in Arabic', async () => {
+  const client = await mcpClient();
+  const search = async (query: string) => JSON.parse(toolText(
+    await client.callTool({ name: 'search_posts', arguments: { query } }),
+  ));
+  const [zh] = await search('全额退款');
+  expect(zh.title).toBe('课程问题');
+  expect(zh.passage).toBe('课程开始前四十八小时取消，可全额退款。');
+  const [ar] = await search('ساعة');
+  expect(ar.title).toBe('أسئلة الحصص');
+  expect(ar.passage).toBe('يمكنك الإلغاء قبل الحصة بثمان وأربعين ساعة لاسترداد كامل المبلغ.');
+  await client.close();
+});
