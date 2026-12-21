@@ -34,6 +34,9 @@ wp post create --post_type=post --post_status=publish --post_title='Cold proofin
   --post_content='<!-- wp:paragraph --><p>Proof the dough at 4 degrees for 14 hours.</p><!-- /wp:paragraph -->'
 wp post create --post_type=post --post_status=draft --post_title='Draft about rye bread' \
   --post_content='This draft stays out of the tools.'
+# A short page in Chinese, whose words mostly hold two characters.
+wp post create --post_type=page --post_status=publish --post_title='退课须知' \
+  --post_content='<!-- wp:paragraph --><p>课程开始前四十八小时取消，可全额退款。</p><!-- /wp:paragraph -->'
 # A page longer than one part of get_post, whose answer comes after the first part.
 questions="$(for n in $(seq 1 200); do
   printf '<!-- wp:paragraph --><p>Question %d: every class starts at nine and ends at noon.</p><!-- /wp:paragraph -->' "$n"

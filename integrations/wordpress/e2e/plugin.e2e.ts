@@ -270,6 +270,18 @@ test('get_post gives a long page in parts, each saying where the next one starts
   await client.close();
 });
 
+// Chinese writes most words in two characters, such as 退款, a refund, which the search for some of a query's words
+// left out with the words of one or two letters, such as "of" and "to", so it found nothing for a Chinese query.
+test('a search for some of its words keeps the two character words of Chinese', async () => {
+  const client = await mcpClient();
+  const result = await client.callTool({ name: 'search_posts', arguments: { query: '退款 政策' } });
+  const pages: { title: string }[] = JSON.parse(toolText(result));
+  expect(pages.map((page) => page.title)).toContain('退课须知');
+  const none = await client.callTool({ name: 'search_posts', arguments: { query: 'of to' } });
+  expect(toolText(none)).toBe('No post or page matches "of to". Try other words.');
+  await client.close();
+});
+
 // On 18 December 2026 a visitor's model searched "classes cancellation refund", which WordPress found nowhere since
 // no page holds all three words, and answered that the site has no refund policy. Another time it found the page,
 // read its first 8,000 characters and gave the same answer, the refund being in the part after.
