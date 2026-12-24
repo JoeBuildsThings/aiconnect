@@ -38,8 +38,9 @@ final class AIConnect_Mcp {
 	const BLOCK_TAGS = '/<(?=\/?(?:address|article|aside|blockquote|br|caption|dd|details|div|dl|dt|figcaption|figure|footer|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|summary|table|tbody|td|tfoot|th|thead|tr|ul)\b)/i';
 	// Chinese, Japanese and Korean write most words in two characters, such as 退款, a refund, so a word in their
 	// scripts is kept from two characters, where a shorter word of another script is one such as "of" or "to".
+	// A Japanese word of two Hiragana is such a word too, as です, "is", so Hiragana alone does not count.
 	const MIN_DENSE_WORD = 2;
-	const DENSE_SCRIPTS  = '/[\p{Han}\p{Hiragana}\p{Katakana}\p{Hangul}]/u';
+	const DENSE_SCRIPTS  = '/[\p{Han}\p{Katakana}\p{Hangul}]/u';
 
 	public static function register_routes(): void {
 		register_rest_route(

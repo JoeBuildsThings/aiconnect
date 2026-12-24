@@ -37,6 +37,9 @@ wp post create --post_type=post --post_status=draft --post_title='Draft about ry
 # A short page in Chinese, whose words mostly hold two characters.
 wp post create --post_type=page --post_status=publish --post_title='退课须知' \
   --post_content='<!-- wp:paragraph --><p>课程开始前四十八小时取消，可全额退款。</p><!-- /wp:paragraph -->'
+# A page in Japanese that shares only です, "is", with a query about returns.
+wp post create --post_type=page --post_status=publish --post_title='お問い合わせ' \
+  --post_content='<!-- wp:paragraph --><p>電話の受付は平日の九時から五時までです。</p><!-- /wp:paragraph -->'
 # A page longer than one part of get_post, whose answer comes after the first part.
 questions="$(for n in $(seq 1 200); do
   printf '<!-- wp:paragraph --><p>Question %d: every class starts at nine and ends at noon.</p><!-- /wp:paragraph -->' "$n"

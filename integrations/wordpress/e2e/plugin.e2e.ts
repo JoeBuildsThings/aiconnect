@@ -277,6 +277,9 @@ test('a search for some of its words keeps the two character words of Chinese', 
   const result = await client.callTool({ name: 'search_posts', arguments: { query: '退款 政策' } });
   const pages: { title: string }[] = JSON.parse(toolText(result));
   expect(pages.map((page) => page.title)).toContain('退课须知');
+  // です, "is", stands on the page as on most Japanese pages, and says nothing about its subject.
+  const japanese = await client.callTool({ name: 'search_posts', arguments: { query: '返品 です' } });
+  expect(toolText(japanese)).toBe('No post or page matches "返品 です". Try other words.');
   const none = await client.callTool({ name: 'search_posts', arguments: { query: 'of to' } });
   expect(toolText(none)).toBe('No post or page matches "of to". Try other words.');
   await client.close();
